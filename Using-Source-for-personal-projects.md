@@ -23,3 +23,17 @@ MAP_GPIOPinWrite(GPIOA1_BASE, PIN_64,PIN_64);
 UtilsDelay(266);
 MAP_GPIOPinWrite(GPIOA1_BASE, PIN_64, ~PIN_64);
 ```
+
+The Module automatically sends eight 40 kHz and detect whether there is a pulse signal back. 
+IF the signal back, through high level, time of high output IO duration is
+the time from sending ultrasonic to returning.
+Test distance = (high level time×velocity of sound (340M/S) / 2
+
+```C
+if (GPIOPinRead(GPIOA2_BASE,PIN_08) == 2){
+    HWREG(TIMERA2_BASE + TIMER_O_TAV ) = 0; //Loads value 0 into the timer.
+    long ad = MAP_TimerLoadGet(TIMERA2_BASE,TIMER_A);
+    TimerEnable(TIMERA2_BASE,TIMER_A);
+    echowait=1;
+}
+```
